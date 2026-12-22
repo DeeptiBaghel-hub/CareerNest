@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import Navbar from './shared/Navbar'
 import HeroSection from './HeroSection'
+import HeroMotion from './HeroMotion'
 import CategoryCarousel from './CategoryCarousel'
 import LatestJobs from './LatestJobs'
 import Footer from './shared/Footer'
@@ -20,7 +21,7 @@ const Home = () => {
   return (
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <Navbar />
-      <HeroSection />
+      <HeroMotion><HeroSection /></HeroMotion>
       <CategoryCarousel />
       <LatestJobs />
       <Footer />

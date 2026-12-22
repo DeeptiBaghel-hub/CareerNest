@@ -9,7 +9,7 @@ const LatestJobCards = ({job}) => {
     const [imageError, setImageError] = useState(false);
 
     return (
-        <button type="button" onClick={()=> navigate(`/description/${job._id}`)} className='group relative w-full rounded-[1.4rem] border border-border/80 bg-card p-5 text-left text-card-foreground shadow-[0_6px_24px_-18px_rgba(15,35,80,0.28)] transition duration-200 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_40px_-22px_rgba(40,93,245,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6'>
+        <button type="button" onClick={()=> navigate(`/description/${job._id}`)} className='job-card group relative w-full rounded-[1.4rem] border border-border/80 bg-card p-5 text-left text-card-foreground shadow-[0_6px_24px_-18px_rgba(15,35,80,0.28)] transition duration-200 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_40px_-22px_rgba(40,93,245,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6'>
             <div className="flex items-start justify-between gap-3">
                 <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-secondary text-lg font-bold text-primary">
                     {job?.company?.logo && !imageError ? (

@@ -47,7 +47,7 @@ const Job = ({job, onSavedChange}) => {
     }
     
     return (
-        <article className='flex h-full flex-col rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl'>
+        <article className='job-card flex h-full flex-col rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl'>
             <div className='flex items-center justify-between'>
                 <p className='text-sm text-muted-foreground'>{daysAgoFunction(job?.createdAt) === 0 ? "Today" : `${daysAgoFunction(job?.createdAt)} days ago`}</p>
                 <Button type="button" variant="outline" aria-label={isSaved ? "Remove saved job" : "Save job"} aria-pressed={isSaved} onClick={toggleSaved} className="rounded-full" size="icon">{isSaved ? <BookmarkCheck className="text-primary" /> : <Bookmark />}</Button>
