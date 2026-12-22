@@ -61,17 +61,17 @@ const Job = ({job, onSavedChange}) => {
                     </Avatar>
                 </div>
                 <div>
-                    <h1 className='font-medium text-lg'>{job?.company?.name}</h1>
+                    <p className='font-medium'>{job?.company?.name}</p>
                     <p className='text-sm text-muted-foreground'>{job?.location || "Location not specified"}</p>
                 </div>
             </div>
 
             <div>
-                <h1 className='font-bold text-lg my-2'>{job?.title}</h1>
+                <h3 className='font-bold text-lg my-2'>{job?.title}</h3>
                 <p className='text-sm text-muted-foreground line-clamp-4'>{job?.description}</p>
             </div>
             <div className='mt-4 flex flex-wrap items-center gap-2'>
-                <Badge className="rounded-full bg-secondary px-2.5 py-1 font-semibold text-primary" variant="ghost">{job?.position} Positions</Badge>
+                <Badge className="rounded-full bg-secondary px-2.5 py-1 font-semibold text-primary" variant="ghost">{job?.position} {job?.position === 1 ? "opening" : "openings"}</Badge>
                 <Badge className="rounded-full bg-accent px-2.5 py-1 font-semibold text-accent-foreground" variant="ghost">{job?.jobType}</Badge>
                 <Badge className="rounded-full bg-muted px-2.5 py-1 font-semibold text-foreground" variant="ghost">{formatSalary(job?.salary)}</Badge>
             </div>
@@ -79,11 +79,8 @@ const Job = ({job, onSavedChange}) => {
                 <Button type="button" onClick={() => setQuickViewOpen(true)} variant="outline" size="sm" className="flex-1 px-2 text-xs">
                     <Eye className="mr-1 size-3.5" /> Quick view
                 </Button>
-                <Button onClick={()=> navigate(`/description/${job?._id}`)} variant="outline" size="sm" className="px-3 text-xs">
+                <Button onClick={()=> navigate(`/description/${job?._id}`)} variant="outline" size="sm" className="flex-1 px-3 text-xs">
                     Details
-                </Button>
-                <Button type="button" variant={isSaved ? "secondary" : "default"} size="sm" onClick={toggleSaved} className="px-3 text-xs">
-                    {isSaved ? "Saved" : "Save"}
                 </Button>
             </div>
             <Dialog open={quickViewOpen} onOpenChange={setQuickViewOpen}>

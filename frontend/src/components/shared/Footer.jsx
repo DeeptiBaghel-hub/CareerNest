@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <BrandLogo />
-            <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">A little closer to the work you love. Discover your next opportunity with CareerNest.</p>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">Search jobs, save them and track your applications.</p>
           </div>
           <div>
             <h3 className="mb-3 text-sm font-bold text-foreground">Explore</h3>
@@ -30,8 +30,7 @@ const Footer = () => {
         </div>
         <div className="mt-9 flex flex-col gap-2 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 CareerNest. All rights reserved.</p>
-          <p>Made for the next step in your career.</p>
-        </div>
+                  </div>
       </div>
     </footer>
   );

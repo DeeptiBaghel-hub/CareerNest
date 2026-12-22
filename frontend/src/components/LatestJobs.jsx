@@ -11,9 +11,9 @@ const LatestJobs = () => {
     return (
         <section className='mx-auto my-8 max-w-7xl rounded-[2rem] px-4 py-10 sm:my-12 sm:px-6 sm:py-14'>
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <div><p className="mb-2 text-sm font-semibold tracking-wide text-[#e94b25]">FRESH OPPORTUNITIES</p><h2 className='text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>Latest jobs for you</h2></div>
+                <div><h2 className='text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>Latest jobs</h2></div>
                 <div className="flex items-end justify-between gap-5 sm:justify-end">
-                    <p className="max-w-md text-sm leading-6 text-muted-foreground">Handpicked roles from teams looking for their next great hire.</p>
+                    <p className="max-w-md text-sm leading-6 text-muted-foreground">The six most recent openings.</p>
                     <Link to="/jobs" className="hidden shrink-0 items-center text-sm font-semibold text-primary transition hover:gap-2 sm:inline-flex">View all jobs <span aria-hidden="true">→</span></Link>
                 </div>
             </div>

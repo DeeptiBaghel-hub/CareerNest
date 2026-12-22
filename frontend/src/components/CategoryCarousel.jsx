@@ -1,5 +1,4 @@
 import React from 'react';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from './ui/carousel';
 import { Button } from './ui/button';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
@@ -27,22 +26,13 @@ const CategoryCarousel = () => {
             <div className="mb-4 text-center sm:mb-5">
                 <p className="text-sm font-semibold text-muted-foreground">Explore roles by interest</p>
             </div>
-            <Carousel className="mx-auto w-full max-w-5xl px-10 py-2">
-                <CarouselContent>
-                    {
-                        category.map(({ title, icon: Icon }) => (
-                            <CarouselItem key={title} className="basis-[84%] sm:basis-1/2 lg:basis-1/3">
-                                <Button onClick={()=>searchJobHandler(title)} variant="outline" className="group h-[68px] w-full justify-start gap-3 rounded-2xl border-border/80 bg-card px-4 text-left text-sm shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/[0.03] hover:text-primary hover:shadow-md">
-                                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-white"><Icon className="size-5" /></span>
-                                    <span className="truncate">{title}</span>
-                                </Button>
-                            </CarouselItem>
-                        ))
-                    }
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-            </Carousel>
+            <div className="flex flex-wrap justify-center gap-3">
+                {category.map(({ title, icon: Icon }) => (
+                    <Button key={title} onClick={() => searchJobHandler(title)} variant="outline" className="h-11 gap-2 rounded-full bg-card px-4 hover:border-primary/40 hover:text-primary">
+                        <Icon className="size-4 text-primary" />{title}
+                    </Button>
+                ))}
+            </div>
         </section>
     )
 }
