@@ -12,6 +12,7 @@ A full-stack MERN job portal that connects job seekers with recruiters. Job seek
 - One-click job applications and application-status tracking
 - Recruiter dashboard with active/archived job filters, applicant counts, and application-status management
 - Job-posting form with a candidate-facing preview
+- Career Copilot: four specialist agents analyze a job, compare it with a student's saved profile, create targeted interview practice, and review the output for unsupported claims
 
 ## Tech Stack
 
@@ -26,6 +27,25 @@ A full-stack MERN job portal that connects job seekers with recruiters. Job seek
 - MongoDB with Mongoose
 - JWT authentication, bcrypt password hashing
 - Multer + Cloudinary for file uploads (resumes, profile photos)
+
+**AI service** — `ai-service/`
+- Python FastAPI service with LangGraph and LangChain OpenAI
+- Four sequential specialist nodes: job analyst → candidate matcher → interview coach → quality reviewer
+- OpenAI credentials stay server-side; Express authenticates the student and sends only saved bio/skills plus the selected job (no name, email, or resume URL)
+
+### Career Copilot workflow
+
+```mermaid
+flowchart LR
+    A[Student request] --> B[Job analyst]
+    B --> C[Candidate matcher]
+    C --> D[Interview coach]
+    D --> E[Quality reviewer]
+    E -->|Concrete issue: one revision pass| C
+    E -->|Reviewed| F[Structured result]
+```
+
+The review loop is capped at one pass. The matcher uses the student's saved bio and skills as evidence; the uploaded resume URL is not sent to the model. This feature helps applicants prepare and does not rank candidates for recruiters.
 
 ## Project Structure
 
@@ -44,6 +64,7 @@ CareerNest/
 │   ├── routes/          # /api/v1/{user,company,job,application}
 │   ├── middlewares/      # Auth + file upload
 │   └── index.js
+├── ai-service/        # FastAPI + LangGraph career copilot
 ├── render.yaml         # Render Blueprint for the backend
 └── DEPLOYMENT.md
 ```
@@ -75,6 +96,8 @@ Base path: `/api/v1`
 
 There's also a `GET /health` endpoint on the backend for uptime checks.
 
+The authenticated endpoint `POST /api/v1/ai/jobs/:jobId/copilot` is for students. It returns structured role analysis, a profile-to-role fit snapshot, interview practice questions, and reviewer caveats. It is applicant guidance, not a hiring decision or probability.
+
 ## Local Setup
 
 ### Prerequisites
@@ -85,8 +108,8 @@ There's also a `GET /health` endpoint on the backend for uptime checks.
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/DeeptiBaghel-hub/job-portal-main.git
-cd job-portal-main
+git clone https://github.com/DeeptiBaghel-hub/CareerNest.git
+cd CareerNest
 ```
 
 ### 2. Backend
@@ -142,6 +165,23 @@ npm run dev
 ```
 
 The app will be available at `http://localhost:5173`.
+
+### Career Copilot (local)
+
+The Copilot needs Python 3.11+, an OpenAI API key, and one shared internal token. Create `ai-service/.env` from `.env.example` and `backend/.env` from `.env.example`. Put the same long random value in both `AI_SERVICE_TOKEN` fields. Keep `AI_SERVICE_URL=http://127.0.0.1:8001` in `backend/.env`. Add `OPENAI_API_KEY` only to `ai-service/.env`.
+
+Start the AI service in a terminal:
+
+```bash
+cd ai-service
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8001
+```
+
+Keep the Express API and Vite frontend running from the earlier steps. Sign in as a student, add a bio or skills in the profile, open a job, and select **Analyze my fit**. Each run usually makes four model calls and can make up to eight if the reviewer sends one correction pass; it may incur API cost.
 
 ### Run checks
 
