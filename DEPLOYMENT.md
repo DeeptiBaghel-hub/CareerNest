@@ -2,8 +2,8 @@
 
 ## 1. Backend on Render
 
-Create a new Render Blueprint from this repository. Render will use `render.yaml`
-to deploy the `backend` service. Set the secret values requested by the Blueprint:
+Create a new Render Blueprint from this repository. `render.yaml` deploys the
+Express API and a Python LangGraph service. Set these secret values when asked:
 
 - `MONGO_URI`
 - `SECRET_KEY`
@@ -11,9 +11,18 @@ to deploy the `backend` service. Set the secret values requested by the Blueprin
 - `API_KEY`
 - `API_SECRET`
 - `CLIENT_URL` (the final Vercel URL, for example `https://your-app.vercel.app`)
+- `OPENAI_API_KEY` (for the Career Copilot service)
+
+The Blueprint generates a shared internal service token and wires the Node API
+to the AI service over Render's private network. Do not expose that token in the
+frontend or commit it. The AI service also requires `OPENAI_MODEL` if you want
+to use a model other than the default `gpt-4o-mini`.
 
 Render provides `PORT` automatically. Verify the service at
 `https://<render-service>.onrender.com/health`.
+
+The AI service has its own `/health` check. The student Copilot endpoint is
+authenticated through Express; the model key is stored only by the AI service.
 
 ## 2. Frontend on Vercel
 
