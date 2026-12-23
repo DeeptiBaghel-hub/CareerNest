@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'sonner';
 import { BriefcaseBusiness, CalendarDays, MapPin, Users, Sparkles, CheckCircle2, BookOpen } from 'lucide-react';
 import { formatSalary } from '@/utils/jobUtils';
+import CareerCopilot from './CareerCopilot';
 
 const getSafeWebsiteUrl = (value) => {
     if (!value) return null;
@@ -195,6 +196,7 @@ const JobDescription = () => {
                             </div>
                         )}
                         {currentJob?.benefits?.length > 0 && <div><h2 className="text-lg font-semibold">Benefits</h2><ul className="mt-3 grid gap-2 text-muted-foreground sm:grid-cols-2">{currentJob.benefits.map((benefit, index) => <li key={`${benefit}-${index}`} className="flex gap-2"><span className="text-primary">•</span>{benefit}</li>)}</ul></div>}
+                        {user?.role === "student" && currentJob && <CareerCopilot jobId={currentJob._id} />}
                         {hasCompanyDetails && <section className="space-y-4 rounded-2xl bg-secondary/40 p-5">
                             <h2 className="text-lg font-semibold">About {company.name}</h2>
                             {company.description && <p className="whitespace-pre-line leading-7 text-muted-foreground">{company.description}</p>}
