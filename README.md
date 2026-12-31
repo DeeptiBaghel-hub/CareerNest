@@ -2,6 +2,10 @@
 
 A full-stack MERN job portal that connects job seekers with recruiters. Job seekers can browse and filter jobs, apply, and track their applications; recruiters can register a company, post jobs, and manage applicants.
 
+**Demo:** [CareerNest](https://job-portal-main-mocha.vercel.app/) · **Source:** [GitHub repository](https://github.com/DeeptiBaghel-hub/CareerNest)
+
+> Demo availability can change; verify the deployment before sharing it in an application.
+
 ## Features
 
 - JWT-based authentication with role-based access (**Student / Job Seeker** and **Recruiter**)
